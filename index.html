@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Padrões de Campo</title>
+    <!-- Carrega o Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega a fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilos para a animação da notificação de cópia */
+        #copy-notification {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        /* Esconde painéis de aba inativos */
+        .tab-panel.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 flex justify-center min-h-screen p-4 sm:p-6 md:p-8">
+
+    <main class="w-full max-w-7xl bg-gray-800 rounded-xl shadow-2xl p-6 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-white">Padronização de Campos de Integração</h1>
+            <p class="text-gray-400 mt-2">Selecione o portal, clique em um tópico para expandir e em "Copiar" para obter o valor do campo.</p>
+        </header>
+
+        <!-- Navegação das Abas -->
+        <div class="mb-6">
+            <div class="border-b border-gray-600">
+                <nav class="-mb-px flex space-x-6" aria-label="Tabs">
+                    <button class="tab-btn whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-cyan-500 text-cyan-400" data-tab="imovelweb">
+                        Imovel Web
+                    </button>
+                    <button class="tab-btn whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500" data-tab="vivareal">
+                        Viva Real VRSync
+                    </button>
+                    <button class="tab-btn whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500" data-tab="chavesnamao">
+                        Chaves na Mão
+                    </button>
+                    <!-- Novas abas de portais podem ser adicionadas aqui -->
+                </nav>
+            </div>
+        </div>
+
+        <!-- Conteúdo das Abas -->
+        <div>
+            <!-- Painel do Portal Imovel Web -->
+            <div id="imovelweb" class="tab-panel">
+                <div class="space-y-3">
+                    <!-- Tópico Acordeão: Mostrar Mapa -->
+                    <div class="accordion-item bg-gray-900/50 rounded-lg overflow-hidden">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left transition-colors duration-300 hover:bg-gray-700/50">
+                            <h2 class="text-lg font-semibold text-white">Padrão: Mostrar Mapa</h2>
+                            <svg class="accordion-chevron w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content hidden">
+                            <div class="p-5 pt-0">
+                                <div class="space-y-4 border-t border-gray-700 pt-4">
+                                    <!-- Campos -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Descrição:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Mostrar Mapa</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tipo:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Texto</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tamanho:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">30</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Nome:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">MOSTRAR_MAPA</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tag Mestre:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">mostrarMapa</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+
+                                    <!-- Observação Adicionada -->
+                                    <div class="bg-yellow-900/50 border-l-4 border-yellow-500 text-yellow-300 p-4 rounded-r-lg flex items-start space-x-3">
+                                        <svg class="h-6 w-6 text-yellow-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-semibold text-yellow-200">Observação</h3>
+                                            <p class="text-sm mt-1">Somente caso não tenha esse campo criado. Caso ele esteja já definido, verificar se está conforme o padrão. Se não estiver, retirar o atual e puxar novamente.</p>
+                                            
+                                            <!-- Botão para revelar o exemplo -->
+                                            <button id="toggle-mapa-exemplo" class="mt-4 text-sm font-medium text-cyan-400 hover:text-cyan-300 flex items-center space-x-1 transition-colors duration-200">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-.07.207-.141.414-.218.623M15.79 14.879A9.954 9.954 0 0112 19c-4.478 0-8.268-2.943-9.542-7 .27-.807.62-1.558 1.047-2.269" />
+                                                </svg>
+                                                <span>Ver Exemplo de Configuração</span>
+                                            </button>
+
+                                            <!-- Div do exemplo (oculta por padrão) -->
+                                            <div id="mapa-exemplo" class="hidden mt-3 bg-gray-300 rounded-md p-2 flex flex-wrap text-xs font-mono text-red-600 font-bold shadow-inner" aria-live="polite">
+                                                <span class="p-1.5 border-r border-gray-500">Imovel</span>
+                                                <span class="p-1.5 border-r border-gray-500">Mostrar Mapa</span>
+                                                <span class="p-1.5 border-r border-gray-500 min-w-[20px]">&nbsp;</span>
+                                                <span class="p-1.5 border-r border-gray-500">mostrarMapa</span>
+                                                <span class="p-1.5 border-r border-gray-500">Não</span>
+                                                <span class="p-1.5 border-r border-gray-500">Sim</span>
+                                                <span class="p-1.5 border-r border-gray-500">(nenhum)</span>
+                                                <span class="p-1.5 border-r border-gray-500">localizacao</span>
+                                                <span class="p-1.5 border-r border-gray-500">EXATO</span>
+                                                <span class="p-1.5">imovelweb_m...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Fim da Observação -->
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TÓPICO RESTAURADO: Tipo Publicação Imovelweb -->
+                    <div class="accordion-item bg-gray-900/50 rounded-lg overflow-hidden">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left transition-colors duration-300 hover:bg-gray-700/50">
+                            <h2 class="text-lg font-semibold text-white">Padrão: Tipo Publicação Imovelweb</h2>
+                            <svg class="accordion-chevron w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content hidden">
+                            <div class="p-5 pt-0">
+                                <div class="space-y-4 border-t border-gray-700 pt-4">
+                                    <!-- Campo: Descrição -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Descrição:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Tipo Publicação Imovelweb</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tipo -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tipo:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Texto</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tamanho -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tamanho:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">100</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Nome -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Nome:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">TIPO_PUBLICACAO_IMOVELWEB</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tag Mestre -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tag Mestre:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">ImovelwebTipoPublicacao</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIM DO TÓPICO RESTAURADO -->
+
+                    <!-- NOVO TÓPICO: Campos Principais -->
+                    <div class="accordion-item bg-gray-900/50 rounded-lg overflow-hidden">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left transition-colors duration-300 hover:bg-gray-700/50">
+                            <h2 class="text-lg font-semibold text-white">Campos principais para puxar</h2>
+                            <svg class="accordion-chevron w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content hidden">
+                            <div class="p-5 pt-0">
+                                <div class="space-y-4 border-t border-gray-700 pt-4">
+                                    <div class="bg-gray-900 border border-gray-700 text-gray-300 p-4 rounded-lg flex items-start space-x-3">
+                                        <svg class="h-6 w-6 text-cyan-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-semibold text-white">Informação</h3>
+                                            <p class="text-sm mt-1">Seguem alguns campos de exemplo que podem ser utilizados. No entanto, é importante validar com o cliente quais campos estão faltando. No painel dele, é possível verificar a nota do imóvel e, ao clicar nela, identificar as informações que não estão sendo enviadas.</p>
+                                            
+                                            <!-- Botão para revelar o exemplo -->
+                                            <button id="toggle-principais-exemplo" class="mt-4 text-sm font-medium text-cyan-400 hover:text-cyan-300 flex items-center space-x-1 transition-colors duration-200">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-.07.207-.141.414-.218.623M15.79 14.879A9.954 9.954 0 0112 19c-4.478 0-8.268-2.943-9.542-7 .27-.807.62-1.558 1.047-2.269" />
+                                                </svg>
+                                                <span>Ver Exemplo de Configuração</span>
+                                            </button>
+
+                                            <!-- Div do exemplo (oculta por padrão) -->
+                                            <div id="principais-exemplo" class="hidden mt-4 overflow-x-auto shadow-inner bg-gray-100 rounded-lg p-2" aria-live="polite">
+                                                <table class="min-w-full text-xs text-left text-gray-800 font-mono whitespace-nowrap">
+                                                    <thead class="bg-gray-200 text-gray-700 uppercase tracking-wider">
+                                                        <tr>
+                                                            <th class="py-2 px-3 border border-gray-300">Origem</th>
+                                                            <th class="py-2 px-3 border border-gray-300">Campo</th>
+                                                            <th class="py-2 px-3 border border-gray-300">Destino</th>
+                                                            <th class="py-2 px-3 border border-gray-300">Obrigatório</th>
+                                                            <th class="py-2 px-3 border border-gray-300">Texto</th>
+                                                            <th class="py-2 px-3 border border-gray-300">Grupo</th>
+                                                            <th class="py-2 px-3 border border-gray-300">Default</th>
+                                                            <th class="py-2 px-3 border border-gray-300">Tabela externa</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody class="divide-y divide-gray-300">
+                                                        <tr class="bg-white">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Tour Virtual</td>
+                                                            <td class="py-1 px-3 border border-gray-300">codigoTour360</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Nao</td>
+                                                            <td class="py-1 px-3 border border-gray-300">CDATA</td>
+                                                            <td class="py-1 px-3 border border-gray-300">multimidia/tour</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                        </tr>
+                                                        <tr class="bg-white">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Area Privativa</td>
+                                                            <td class="py-1 px-3 border border-gray-300">AREA_UTIL</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Nao</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Numero Inteiro</td>
+                                                            <td class="py-1 px-3 border border-gray-300">caracteristicas</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                        </tr>
+                                                        <tr class="bg-white">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Banho social</td>
+                                                            <td class="py-1 px-3 border border-gray-300">BANHEIRO</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Nao</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Numero Inteiro</td>
+                                                            <td class="py-1 px-3 border border-gray-300">caracteristicas</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                        </tr>
+                                                        <tr class="bg-white">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Valor condominio</td>
+                                                            <td class="py-1 px-3 border border-gray-300">CONDOMINIO</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Nao</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Numero Inteiro</td>
+                                                            <td class="py-1 px-3 border border-gray-300">caracteristicas</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                        </tr>
+                                                        <tr class="bg-white">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Vagas</td>
+                                                            <td class="py-1 px-3 border border-gray-300">GARAGE</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Nao</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Numero Inteiro</td>
+                                                            <td class="py-1 px-3 border border-gray-300">caracteristicas</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                        </tr>
+                                                        <tr class="bg-white">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Ano de Construção</td>
+                                                            <td class="py-1 px-3 border border-gray-300">IDADE_DO_IMO_Nao</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Nao</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Numero Inteiro</td>
+                                                            <td class="py-1 px-3 border border-gray-300">caracteristicas</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                        </tr>
+                                                        <tr class="bg-white text-red-600 font-bold">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Bairro</td>
+                                                            <td class="py-1 px-3 border border-gray-300">BAIRRO</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Sim</td>
+                                                            <td class="py-1 px-3 border border-gray-300">(Nenhum)</td>
+                                                            <td class="py-1 px-3 border border-gray-300">localizacao</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                        </tr>
+                                                        <tr class="bg-white text-red-600 font-bold">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Endereco</td>
+                                                            <td class="py-1 px-3 border border-gray-300">endereco</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Sim</td>
+                                                            <td class="py-1 px-3 border border-gray-300">(Nenhum)</td>
+                                                            <td class="py-1 px-3 border border-gray-300">localizacao</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                        </tr>
+                                                        <tr class="bg-white text-red-600 font-bold">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Mostrar Mapa</td>
+                                                            <td class="py-1 px-3 border border-gray-300">mostrarMapa</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Sim</td>
+                                                            <td class="py-1 px-3 border border-gray-300">(Nenhum)</td>
+                                                            <td class="py-1 px-3 border border-gray-300">localizacao</td>
+                                                            <td class="py-1 px-3 border border-gray-300">EXATO</td>
+                                                            <td class="py-1 px-3 border border-gray-300">imovelweb2_m...</td>
+                                                        </tr>
+                                                        <tr class="bg-white text-red-600 font-bold">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Tipo Publicacao Imovelweb</td>
+                                                            <td class="py-1 px-3 border border-gray-300">tipoPublicacao</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Nao</td>
+                                                            <td class="py-1 px-3 border border-gray-300">(Nenhum)</td>
+                                                            <td class="py-1 px-3 border border-gray-300">publicacao</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300">imovelweb2_tipo...</td>
+                                                        </tr>
+                                                        <tr class="bg-white text-red-600 font-bold">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Categoria</td>
+                                                            <td class="py-1 px-3 border border-gray-300">idSubTipo</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Sim</td>
+                                                            <td class="py-1 px-3 border border-gray-300">CDATA</td>
+                                                            <td class="py-1 px-3 border border-gray-300">tipoPropriec</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300">imovelweb2_si...</td>
+                                                        </tr>
+                                                        <tr class="bg-white text-red-600 font-bold">
+                                                            <td class="py-1 px-3 border border-gray-300">Imovel</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Categoria</td>
+                                                            <td class="py-1 px-3 border border-gray-300">tipo</td>
+                                                            <td class="py-1 px-3 border border-gray-300">Sim</td>
+                                                            <td class="py-1 px-3 border border-gray-300">CDATA</td>
+                                                            <td class="py-1 px-3 border border-gray-300">tipoPropriec</td>
+                                                            <td class="py-1 px-3 border border-gray-300"></td>
+                                                            <td class="py-1 px-3 border border-gray-300">imovelweb2_ti...</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIM DO NOVO TÓPICO -->
+
+                </div>
+            </div>
+
+            <!-- PAINEL RESTAURADO: Viva Real VRSync -->
+            <div id="vivareal" class="tab-panel hidden">
+                <div class="space-y-3">
+                    <!-- Tópico Acordeão: Divulgar Endereco Viva Real -->
+                    <div class="accordion-item bg-gray-900/50 rounded-lg overflow-hidden">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left transition-colors duration-300 hover:bg-gray-700/50">
+                            <h2 class="text-lg font-semibold text-white">Padrão: Divulgar Endereco Viva Real</h2>
+                            <svg class="accordion-chevron w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content hidden">
+                            <div class="p-5 pt-0">
+                                <div class="space-y-4 border-t border-gray-700 pt-4">
+                                    <!-- Campo: Descrição -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Descrição:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Divulgar Endereco Viva Real</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tipo -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tipo:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Texto</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tamanho -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tamanho:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">50</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Nome -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Nome:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">DIVULGAR_ENDERECO_VIVA_REAL</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tag Mestre -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tag Mestre:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">VivaRealDivulgarEnderecoVivaReal</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tópico Acordeão: Tipo Publicacao Viva Real -->
+                    <div class="accordion-item bg-gray-900/50 rounded-lg overflow-hidden">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left transition-colors duration-300 hover:bg-gray-700/50">
+                            <h2 class="text-lg font-semibold text-white">Padrão: Tipo Publicacao Viva Real</h2>
+                            <svg class="accordion-chevron w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content hidden">
+                            <div class="p-5 pt-0">
+                                <div class="space-y-4 border-t border-gray-700 pt-4">
+                                    <!-- Campo: Descrição -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Descrição:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Tipo Publicacao Viva Real</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tipo -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tipo:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Texto</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tamanho -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tamanho:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">50</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Nome -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Nome:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">TIPO_PUBLICACAO_VIVA_REAL</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tag Mestre -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tag Mestre:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">VivaRealPublicationType</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+
+                                    <!-- Observação Adicionada -->
+                                    <div class="bg-yellow-900/50 border-l-4 border-yellow-500 text-yellow-300 p-4 rounded-r-lg flex items-start space-x-3">
+                                        <svg class="h-6 w-6 text-yellow-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-semibold text-yellow-200">Observação</h3>
+                                            <p class="text-sm mt-1">TagMestre só é definida após a criação do campo</p>
+                                        </div>
+                                    </div>
+                                    <!-- Fim da Observação -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAINEL RESTAURADO: Chaves na Mão -->
+            <div id="chavesnamao" class="tab-panel hidden">
+                <div class="space-y-3">
+                    <!-- Tópico Acordeão: Destaque Chaves na Mao -->
+                    <div class="accordion-item bg-gray-900/50 rounded-lg overflow-hidden">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left transition-colors duration-300 hover:bg-gray-700/50">
+                            <h2 class="text-lg font-semibold text-white">Padrão: Destaque Chaves na Mao</h2>
+                            <svg class="accordion-chevron w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content hidden">
+                            <div class="p-5 pt-0">
+                                <div class="space-y-4 border-t border-gray-700 pt-4">
+                                    <!-- Campo: Descrição -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Descrição:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Destaque Chaves na Mao</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tipo -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tipo:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">checkbox</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Nome -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Nome:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">DESTAQUE_CHAVES_NA_MAO</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tag Mestre -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tag Mestre:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">ChavesNaMaoDestaque</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2
+                                        0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tópico Acordeão: Chaves na Mao Periodo Locacao -->
+                    <div class="accordion-item bg-gray-900/50 rounded-lg overflow-hidden">
+                        <button class="accordion-header flex justify-between items-center w-full p-5 text-left transition-colors duration-300 hover:bg-gray-700/50">
+                            <h2 class="text-lg font-semibold text-white">Padrão: Chaves na Mao Periodo Locacao</h2>
+                            <svg class="accordion-chevron w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content hidden">
+                            <div class="p-5 pt-0">
+                                <div class="space-y-4 border-t border-gray-700 pt-4">
+                                    <!-- Campo: Descrição -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Descrição:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Chaves na Mao Periodo Locacao</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tipo -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tipo:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Texto</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Tamanho -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Tamanho:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">50</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Consultas -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Consultas:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">Sim</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+                                    <!-- Campo: Nome -->
+                                    <div class="field-item flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="flex items-center space-x-4 flex-1">
+                                            <span class="font-semibold text-white w-28 flex-shrink-0">Nome:</span>
+                                            <code class="text-cyan-300 bg-gray-900 px-3 py-1 rounded-md text-sm copy-value w-full break-all">CHAVES_NA_MAO_PERIODO_LOCACAO</code>
+                                        </div>
+                                        <button class="copy-btn flex items-center justify-center space-x-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 w-full sm:w-auto flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-copy" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h6a2 2 0 00-2-2H5z" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 icon-check hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Copiar</span></button>
+                                    </div>
+
+                                    <!-- Observação Adicionada -->
+                                    <div class="bg-yellow-900/50 border-l-4 border-yellow-500 text-yellow-300 p-4 rounded-r-lg flex items-start space-x-3">
+                                        <svg class="h-6 w-6 text-yellow-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <h3 class="font-semibold text-yellow-200">Observação</h3>
+                                            <p class="text-sm mt-1">Para este campo funcionar, deve estar com a tabela externa: <code class="bg-gray-700 text-yellow-100 px-1.5 py-0.5 rounded text-xs">chavesnamao_periodolocacao</code></p>
+                                        </div>
+                                    </div>
+                                    <!-- Fim da Observação -->
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- FIM DOS PAINÉIS RESTAURADOS -->
+        </div>
+    </main>
+    
+    <!-- Notificação Toast -->
+    <div id="copy-notification" class="fixed bottom-5 right-5 bg-green-500 text-white py-2 px-4 rounded-lg shadow-lg opacity-0 transform translate-y-2">
+        Texto copiado para a área de transferência!
+    </div>
+
+    <script>
+        // Função para exibir a notificação
+        function showNotification() {
+            const notification = document.getElementById('copy-notification');
+            notification.classList.remove('opacity-0', 'translate-y-2');
+            notification.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                notification.classList.remove('opacity-100', 'translate-y-0');
+                notification.classList.add('opacity-0', 'translate-y-2');
+            }, 2000);
+        }
+
+        // Função para copiar texto
+        function copyToClipboard(textToCopy) {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textToCopy;
+            tempTextArea.style.position = 'absolute';
+            tempTextArea.style.left = '-9999px';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            let success = false;
+            try {
+                success = document.execCommand('copy');
+            } catch (err) {
+                console.error('Falha ao copiar texto: ', err);
+            }
+            document.body.removeChild(tempTextArea);
+            return success;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Lógica para controle das Abas
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('border-cyan-500', 'text-cyan-400');
+                        btn.classList.add('border-transparent', 'text-gray-400', 'hover:text-gray-200', 'hover:border-gray-500');
+                    });
+                    button.classList.add('border-cyan-500', 'text-cyan-400');
+                    button.classList.remove('border-transparent', 'text-gray-400', 'hover:text-gray-200', 'hover:border-gray-500');
+                    
+                    const targetPanelId = button.dataset.tab;
+                    tabPanels.forEach(panel => {
+                        if (panel.id === targetPanelId) {
+                            panel.classList.remove('hidden');
+                        } else {
+                            panel.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // Lógica para o Acordeão (tópicos expansíveis)
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const chevron = header.querySelector('.accordion-chevron');
+                    
+                    content.classList.toggle('hidden');
+                    
+                    if (content.classList.contains('hidden')) {
+                        chevron.style.transform = 'rotate(0deg)';
+                    } else {
+                        chevron.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+
+            // Lógica dos botões de Copiar
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            copyButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Impede que o clique no botão feche o acordeão
+                    const fieldItem = button.closest('.field-item');
+                    const valueToCopy = fieldItem.querySelector('.copy-value').textContent;
+                    
+                    if (copyToClipboard(valueToCopy)) {
+                        const buttonText = button.querySelector('span');
+                        const copyIcon = button.querySelector('.icon-copy');
+                        const checkIcon = button.querySelector('.icon-check');
+
+                        buttonText.textContent = 'Copiado!';
+                        copyIcon.classList.add('hidden');
+                        checkIcon.classList.remove('hidden');
+                        button.classList.remove('bg-cyan-600', 'hover:bg-cyan-700');
+                        button.classList.add('bg-green-500');
+                        showNotification();
+
+                        setTimeout(() => {
+                            buttonText.textContent = 'Copiar';
+                            copyIcon.classList.remove('hidden');
+                            checkIcon.classList.add('hidden');
+                            button.classList.remove('bg-green-500');
+                            button.classList.add('bg-cyan-600', 'hover:bg-cyan-700');
+                        }, 2000);
+                    }
+                });
+            });
+
+            // Lógica para revelar o exemplo do Mapa
+            const toggleBtn = document.getElementById('toggle-mapa-exemplo');
+            if (toggleBtn) {
+                const exemploDiv = document.getElementById('mapa-exemplo');
+                const btnText = toggleBtn.querySelector('span');
+                const btnIcon = toggleBtn.querySelector('svg'); // Ícone de olho
+                
+                // Ícone de olho-fechado (para "Ocultar")
+                const eyeOffIconPath = `<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 .9-2.228 2.62-4.103 4.773-5.46M12 12c-1.657 0-3-1.343-3-3 0-.173.015-.343.044-.51M15 12a3 3 0 01-3 3c-.173 0-.343-.015-.51-.044m4.261-1.316a5.006 5.006 0 00-4.217-4.217l-2.022-2.022m-2.17 2.17L3 3m18 18l-3-3-2.022-2.022" />`;
+                // Ícone de olho-aberto (para "Ver")
+                const eyeIconPath = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-.07.207-.141.414-.218.623M15.79 14.879A9.954 9.954 0 0112 19c-4.478 0-8.268-2.943-9.542-7 .27-.807.62-1.558 1.047-2.269" />`;
+
+                toggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Prevenir que o clique afete o acordeão
+                    exemploDiv.classList.toggle('hidden');
+                    
+                    if (exemploDiv.classList.contains('hidden')) {
+                        btnText.textContent = 'Ver Exemplo de Configuração';
+                        btnIcon.innerHTML = eyeIconPath;
+                    } else {
+                        btnText.textContent = 'Ocultar Exemplo';
+                        btnIcon.innerHTML = eyeOffIconPath;
+                    }
+                });
+            }
+
+            // LÓGICA PARA O NOVO EXEMPLO (Campos Principais)
+            const toggleBtnPrincipais = document.getElementById('toggle-principais-exemplo');
+            if (toggleBtnPrincipais) {
+                const exemploDiv = document.getElementById('principais-exemplo');
+                const btnText = toggleBtnPrincipais.querySelector('span');
+                const btnIcon = toggleBtnPrincipais.querySelector('svg');
+                
+                // Ícone de olho-fechado (para "Ocultar")
+                const eyeOffIconPath = `<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 .9-2.228 2.62-4.103 4.773-5.46M12 12c-1.657 0-3-1.343-3-3 0-.173.015-.343.044-.51M15 12a3 3 0 01-3 3c-.173 0-.343-.015-.51-.044m4.261-1.316a5.006 5.006 0 00-4.217-4.217l-2.022-2.022m-2.17 2.17L3 3m18 18l-3-3-2.022-2.022" />`;
+                // Ícone de olho-aberto (para "Ver")
+                const eyeIconPath = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-.07.207-.141.414-.218.623M15.79 14.879A9.954 9.954 0 0112 19c-4.478 0-8.268-2.943-9.542-7 .27-.807.62-1.558 1.047-2.269" />`;
+
+                toggleBtnPrincipais.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Prevenir que o clique afete o acordeão
+                    exemploDiv.classList.toggle('hidden');
+                    
+                    if (exemploDiv.classList.contains('hidden')) {
+                        btnText.textContent = 'Ver Exemplo de Configuração';
+                        btnIcon.innerHTML = eyeIconPath;
+                    } else {
+                        btnText.textContent = 'Ocultar Exemplo';
+                        btnIcon.innerHTML = eyeOffIconPath;
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
+
+
+
